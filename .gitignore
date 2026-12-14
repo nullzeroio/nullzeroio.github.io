@@ -1,0 +1,23 @@
+node_modules/
+.wrangler/
+.env*
+!.env.example
+.dev.vars
+dist/
+build/
+.svelte-kit/
+playwright-report/
+test-results/
+blob-report/
+coverage/
+.DS_Store
+*.log
+vite.config.*.timestamp-*
+.vercel/
+.netlify/
+.output/
+# Generated from wrangler.jsonc by `wrangler types` on install, typecheck and build
+apps/web/worker-configuration.d.ts
+apps/ops/worker-configuration.d.ts
+# Session worktrees created by Claude Code
+.claude/worktrees/
