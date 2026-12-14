@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
-  <title>it works on my machine</title>
+  <title>it works on my machine.</title>
   <style>
     html, body {
       height: 100%;
@@ -46,6 +46,32 @@
   </style>
 </head>
 <body>
-  <p><span class="prompt">$</span> it works on my machine.<span class="cursor" aria-hidden="true"></span></p>
+  <p><span class="prompt">$</span> <span id="message">it works on my machine.</span><span class="cursor" aria-hidden="true"></span></p>
+
+  <script>
+    // Add, remove or edit lines here. One is picked at random on each page load.
+    var messages = [
+      "it works on my machine.",
+      "404: motivation not found",
+      "have you tried turning it off and on again?",
+      "there's no place like 127.0.0.1",
+      "it's not a bug, it's an undocumented feature.",
+      "deployed on a friday. what could go wrong?"
+    ];
+
+    // Remember the last message shown so a refresh never repeats it.
+    var last = -1;
+    try { last = parseInt(sessionStorage.getItem("lastMessage"), 10); } catch (e) {}
+
+    var pick;
+    do {
+      pick = Math.floor(Math.random() * messages.length);
+    } while (messages.length > 1 && pick === last);
+
+    try { sessionStorage.setItem("lastMessage", String(pick)); } catch (e) {}
+
+    document.getElementById("message").textContent = messages[pick];
+    document.title = messages[pick];
+  </script>
 </body>
 </html>
